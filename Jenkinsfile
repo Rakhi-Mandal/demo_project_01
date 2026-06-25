@@ -63,6 +63,14 @@ pipeline {
         jdk: '',
         results: [[path: 'allure-results']]
       ])
+      publishHTML([
+          reportDir: 'playwright-report',
+          reportFiles: 'index.html',
+          reportName: 'Playwright HTML Report',
+          keepAll: true,
+          alwaysLinkToLastBuild: true,
+          allowMissing: true
+      ])
     }
   }
 }
